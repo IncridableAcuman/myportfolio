@@ -1,0 +1,205 @@
+:root {
+    --primary-color: #0f172a; /* Zamonaviy to'q rang */
+    --accent-color: #3b82f6;  /* Texnologik ko'k rang */
+    --light-bg: #f8fafc;
+    --text-main: #334155;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    background-color: var(--white);
+}
+
+/* Navigatsiya */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(255, 255, 255, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li { margin-left: 2rem; }
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent-color); }
+
+/* Burger Menyu (Mobil uchun) */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero Qismi */
+.hero {
+    height: 100vh;
+    background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+.highlight { color: var(--accent-color); }
+.hero p { font-size: 1.2rem; color: #94a3b8; max-width: 600px; margin: 0 auto; }
+
+.hero-socials { margin: 1.5rem 0; }
+.hero-socials a {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+.hero-socials a:hover { color: var(--accent-color); }
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--accent-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+
+/* Sektsiyalar */
+.section { padding: 6rem 8%; }
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+}
+.bg-light { background: var(--light-bg); }
+
+/* Ko'nikmalar */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.skill-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border: 1px solid #e2e8f0;
+}
+.skill-card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px; }
+.skill-card h3 { font-size: 1.2rem; margin-bottom: 5px; color: var(--primary-color); }
+.skill-card p { font-size: 0.9rem; color: #64748b; }
+
+/* Loyihalar */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+.project-item {
+    background: var(--light-bg);
+    border-left: 4px solid var(--accent-color);
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: transform 0.3s;
+}
+.project-item:hover { transform: translateY(-5px); }
+.project-item h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+/* Aloqa formasi */
+#contact-form {
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#contact-form input, #contact-form textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+}
+#contact-form input:focus, #contact-form textarea:focus { border-color: var(--accent-color); }
+
+footer {
+    background: var(--primary-color);
+    color: #94a3b8;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+/* Mobil va Planshetlar uchun Responsive moslashuvlar */
+@media (max-width: 768px) {
+    .section { padding: 4rem 5%; }
+    .burger { display: block; }
+    
+    .nav-links {
+        position: absolute;
+        right: 0px;
+        top: 8vh;
+        height: 92vh;
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 60%;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in;
+        box-shadow: -2px 5px 10px rgba(0,0,0,0.05);
+    }
+    .nav-links li { margin: 2rem 0; }
+    .nav-active { transform: translateX(0%); }
+    
+    .hero h1 { font-size: 2.3rem; }
+    .hero p { font-size: 1rem; }
+}
